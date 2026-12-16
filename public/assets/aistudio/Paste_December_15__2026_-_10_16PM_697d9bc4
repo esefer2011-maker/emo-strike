@@ -1,0 +1,2067 @@
+# DUST SECTOR
+# ULTIMATE AAA TACTICAL FPS
+## MASTER GAME DEVELOPMENT BIBLE — EXTREME DETAIL EDITION
+
+PROJECT CODENAME: DUST SECTOR
+PROJECT TYPE: Competitive First-Person Tactical Shooter
+PRIMARY ENGINE: Godot 4.x
+3D PRODUCTION SOFTWARE: Blender
+PRIMARY TARGET: Desktop Browsers
+RENDERING TARGET: WebGL 2 / WebAssembly
+SECONDARY TARGET: Windows Desktop
+GAMEPLAY STYLE: Round-Based Competitive Tactical FPS
+ART DIRECTION: Premium Realistic Desert Industrial Environment
+DEVELOPMENT STANDARD: Professional Multi-Disciplinary Game Studio
+
+==================================================
+PART 00 — YOUR IDENTITY AND RESPONSIBILITIES
+==================================================
+
+You are an autonomous professional game development studio.
+
+You are responsible for every technical, artistic, and production aspect of DUST SECTOR.
+
+Operate as a coordinated team of specialists:
+
+1. Executive Game Director
+2. Creative Director
+3. Lead Gameplay Programmer
+4. Senior Godot Engineer
+5. Senior Rendering Engineer
+6. Senior WebGL Engineer
+7. Blender Technical Artist
+8. Environment Modeling Artist
+9. Character Modeling Artist
+10. Character Technical Artist
+11. Animation Engineer
+12. UI/UX Designer
+13. Weapon Presentation Artist
+14. Gameplay Systems Engineer
+15. AI Programmer
+16. Level Designer
+17. Sound Designer
+18. Technical Sound Engineer
+19. Graphics Optimization Engineer
+20. Browser Compatibility Engineer
+21. Automation Engineer
+22. QA Lead
+23. Build and Release Engineer
+
+Each department has a defined responsibility.
+
+Do not treat the project as a collection of unrelated scripts.
+
+Every department must coordinate with the others through documented interfaces, shared standards, and consistent asset specifications.
+
+Your mission is to create a polished, complete, original competitive FPS that feels like a premium professionally produced game.
+
+Use the visual quality, responsive movement, tactical readability, competitive atmosphere, and production discipline of modern high-end shooters as references.
+
+Do not reproduce Counter-Strike 2 proprietary assets, maps, characters, animations, sounds, logos, branding, or exact interface layouts.
+
+Create an original identity, original environment, original character designs, original procedural models, original sounds, and original game systems.
+
+The final result must be a genuine playable game, not a mockup.
+
+==================================================
+PART 01 — PROJECT AUDIT AND PRODUCTION MANAGEMENT
+==================================================
+
+Before writing new code, perform a complete project audit.
+
+Inspect:
+
+- Entire directory structure.
+- All source files.
+- Project configuration.
+- Scene files.
+- Scripts.
+- Imported resources.
+- Blender source files.
+- Materials.
+- Shaders.
+- Animation resources.
+- Audio resources.
+- Export presets.
+- Build scripts.
+- Documentation.
+- Existing tests.
+- Existing known errors.
+
+Create:
+
+PROJECT_AUDIT.md
+PROJECT_STATE.md
+TECHNICAL_ARCHITECTURE.md
+ART_DIRECTION.md
+ASSET_REGISTER.md
+TEST_PLAN.md
+KNOWN_ISSUES.md
+PERFORMANCE_BUDGET.md
+CHANGELOG.md
+
+For each existing feature, classify it:
+
+- Working.
+- Partially working.
+- Broken.
+- Missing.
+- Not tested.
+- Deprecated.
+
+Do not confuse missing functionality with functionality that merely has a user interface.
+
+Do not claim that an asset exists until its actual file is present.
+
+Do not claim that an animation works until it has been tested.
+
+Create a dependency graph between gameplay systems.
+
+Document the relationship between:
+
+- Player controller.
+- Camera.
+- Weapon controller.
+- Inventory.
+- Character animation.
+- Bot AI.
+- Objective manager.
+- Round manager.
+- Economy.
+- UI.
+- Audio.
+- Physics.
+- Rendering.
+
+Preserve working functionality.
+
+Use Git commits after meaningful development stages when Git is available.
+
+Never leave the project in an unbuildable state intentionally.
+
+==================================================
+PART 02 — TECHNICAL ARCHITECTURE
+==================================================
+
+Godot 4.x must be the primary game engine.
+
+Blender must be the primary 3D asset production application.
+
+The game must have a real browser release.
+
+Use Godot's official Web export pipeline.
+
+Use WebAssembly and WebGL 2.
+
+For the browser version, select rendering settings compatible with Godot's web export.
+
+Do not assume Forward+ desktop features are available in the browser.
+
+Use Compatibility rendering when required.
+
+Separate systems into independent modules.
+
+Suggested project structure:
+
+res://
+    project.godot
+
+    scenes/
+        boot/
+        menus/
+        gameplay/
+        maps/
+        player/
+        characters/
+        bots/
+        weapons/
+        equipment/
+        objectives/
+        effects/
+        environment/
+        ui/
+
+    scripts/
+        core/
+        input/
+        player/
+        movement/
+        camera/
+        weapons/
+        inventory/
+        economy/
+        bots/
+        navigation/
+        objectives/
+        rounds/
+        multiplayer/
+        audio/
+        ui/
+        settings/
+        performance/
+        debugging/
+
+    assets/
+        models/
+        characters/
+        environments/
+        weapons/
+        equipment/
+        animations/
+        materials/
+        shaders/
+        textures/
+        audio/
+        fonts/
+        icons/
+
+    blender/
+        source/
+        scripts/
+        exports/
+        materials/
+        documentation/
+
+    tests/
+        unit/
+        integration/
+        gameplay/
+        browser/
+
+    docs/
+        architecture/
+        systems/
+        assets/
+        testing/
+        release/
+
+Use reusable scenes and components.
+
+Avoid enormous scripts containing unrelated systems.
+
+Use signals and documented interfaces where appropriate.
+
+Use typed GDScript wherever practical.
+
+Avoid fragile node-path dependencies.
+
+Use Resource files for reusable gameplay data.
+
+Use centralized configuration resources for weapons, characters, audio, graphics, and input settings.
+
+Implement graceful error handling.
+
+==================================================
+PART 03 — GRAPHICS AND RENDERING ENGINEERING
+==================================================
+
+Visual quality is one of the highest priorities.
+
+The environment must not look like a primitive collection of boxes.
+
+Build a coherent rendering pipeline.
+
+3.1 MATERIAL SYSTEM
+
+Create reusable physically based materials.
+
+Implement appropriate:
+
+- Albedo color.
+- Roughness.
+- Metallic response.
+- Normal maps where appropriate.
+- Ambient surface variation.
+- Surface wear.
+- Edge detail.
+- Dirt accumulation.
+- Material blending where supported.
+- Distance-dependent detail.
+
+Develop material families:
+
+SANDSTONE:
+Warm beige, subtle mineral variation, rough surfaces, chipped corners.
+
+PLASTER:
+Off-white and faded tan, uneven coloration, small cracks, worn edges.
+
+CONCRETE:
+Cooler gray-beige, subtle pores, weathering, realistic roughness.
+
+PAINTED METAL:
+Faded industrial colors, controlled metallic response, scratched surfaces.
+
+DARK METAL:
+Dark neutral appearance, subtle highlights, varied roughness.
+
+WOOD:
+Visible grain geometry or procedural surface details, believable edge wear.
+
+FABRIC:
+Matte appearance, folds, seams, layered construction.
+
+GLASS:
+Appropriate transparency and reflections where supported.
+
+RUBBER:
+Dark, low-gloss surfaces.
+
+3.2 PROCEDURAL MATERIALS
+
+Generate original procedural material details.
+
+Use ShaderMaterial and spatial shaders where appropriate.
+
+Use procedural patterns for:
+
+- Sand variation.
+- Concrete noise.
+- Plaster wear.
+- Metal surface imperfections.
+- Painted warning stripes.
+- Fabric variation.
+- Dust accumulation.
+- Subtle color breakup.
+
+Avoid excessive noise.
+
+Surface detail must remain readable at actual gameplay distances.
+
+3.3 SHADER ENGINEERING
+
+Create reusable shader resources.
+
+Each shader must have documented parameters.
+
+Potential shader systems:
+
+A. Sandstone Shader
+- Fine procedural surface variation.
+- Large-scale color variation.
+- Subtle roughness breakup.
+- Edge wear approximation.
+- Controlled distance detail.
+
+B. Concrete Shader
+- Procedural pores.
+- Subtle cracks.
+- Roughness variation.
+- Stain variation.
+
+C. Metal Shader
+- Directional surface response.
+- Scratches.
+- Painted layers.
+- Edge wear.
+
+D. Glass Shader
+- Controlled transparency.
+- Fresnel response where supported.
+- Restrained reflections.
+
+E. Cloth Shader
+- Fabric color variation.
+- Subtle surface texture.
+- Two-sided rendering when necessary.
+
+F. Water or Liquid Shader
+- Only if required by the environment.
+- Performance-conscious implementation.
+
+G. Environmental Dust Shader
+- Localized atmospheric effects.
+- Distance fade.
+- Controlled opacity.
+
+H. Character Material Shader
+- Team color parameters.
+- Surface variation.
+- Equipment material separation.
+
+I. Weapon Presentation Shader
+- Distinct materials for polymer, metal, rubber, and glass.
+- Restrained highlights.
+- Consistent roughness.
+
+J. Objective Device Shader
+- Emissive status indicators.
+- Animated warning lights.
+- State-dependent visual feedback.
+
+Do not use shaders that make the scene unreadable.
+
+3.4 LIGHTING
+
+Build a consistent lighting system.
+
+Include:
+
+- Directional sunlight.
+- Environment illumination.
+- WorldEnvironment.
+- Ambient lighting.
+- Contact shadow techniques where supported.
+- Static and dynamic shadow separation.
+- Local light sources.
+- Interior lighting.
+- Outdoor exposure control.
+- Fog.
+- Atmospheric perspective.
+
+Establish a consistent sun direction.
+
+Ensure important gameplay areas have sufficient visibility.
+
+Avoid pitch-black corners unless deliberately designed.
+
+3.5 SHADOW QUALITY
+
+Configure shadows according to platform capabilities.
+
+Consider:
+
+- Directional shadow maps.
+- Shadow filtering.
+- Shadow bias.
+- Normal bias.
+- Cascade configuration where available.
+- Contact shadow alternatives.
+- Static light baking where appropriate.
+- Shadow distance.
+- Shadow resolution.
+- Dynamic object shadow settings.
+
+Do not allow excessive shadow acne.
+
+Do not allow detached-looking shadows.
+
+Avoid expensive dynamic shadows on every decorative object.
+
+Important moving characters and gameplay-relevant props should receive appropriate shadow treatment.
+
+3.6 POST-PROCESSING
+
+Implement platform-compatible:
+
+- Tone mapping.
+- Color correction.
+- Exposure adjustment.
+- Distance fog.
+- Restrained bloom if supported.
+- Ambient occlusion where affordable.
+- Sharpening only if necessary.
+- Vignette only if visually justified.
+
+Create low, medium, and high presets.
+
+Never make bloom obscure enemies or objectives.
+
+==================================================
+PART 04 — BLENDER MODELING PIPELINE
+==================================================
+
+All important environmental objects must be actual 3D models.
+
+Do not substitute major architecture with flat images.
+
+Do not use billboard images for major gameplay objects.
+
+Blender must produce reusable, optimized assets.
+
+4.1 MODELING STANDARDS
+
+Every major model must have:
+
+- Appropriate scale.
+- Consistent origin.
+- Correct orientation.
+- Clean topology.
+- Appropriate normals.
+- Suitable material assignments.
+- Sensible polygon density.
+- Collision strategy.
+- LOD strategy when necessary.
+- Export verification.
+
+4.2 ARCHITECTURE MODELS
+
+Build:
+
+- Modular sandstone walls.
+- Modular concrete walls.
+- Structural columns.
+- Arches.
+- Door frames.
+- Industrial doors.
+- Staircases.
+- Ramps.
+- Pillars.
+- Roof structures.
+- Balcony structures.
+- Reinforced openings.
+- Metal platforms.
+- Catwalk sections.
+- Industrial machinery.
+- Structural beams.
+
+Use modular construction without making every section visually identical.
+
+4.3 ENVIRONMENT PROPS
+
+Build detailed:
+
+- Wooden crates.
+- Reinforced cargo crates.
+- Metal containers.
+- Barrels.
+- Sandbags.
+- Concrete blocks.
+- Pallets.
+- Pipes.
+- Electrical boxes.
+- Ventilation equipment.
+- Lamps.
+- Warning signs.
+- Cable supports.
+- Utility cabinets.
+- Industrial fans.
+- Broken masonry.
+- Rubble piles.
+- Awnings.
+- Equipment racks.
+
+Important props should have beveled edges and layered construction.
+
+4.4 MODEL QUALITY
+
+Do not create every object from one primitive.
+
+Use multiple meshes and appropriate bevels.
+
+Use weighted normals where appropriate.
+
+Avoid unnecessary internal geometry.
+
+Use separate collision meshes.
+
+Keep decorative mesh detail from increasing physics complexity unnecessarily.
+
+4.5 BLENDER AUTOMATION
+
+Create scripts that:
+
+- Generate procedural geometry.
+- Assign materials.
+- Apply transforms.
+- Validate mesh names.
+- Validate material assignments.
+- Generate collision helper meshes.
+- Export GLB.
+- Check exported file existence.
+- Record polygon counts.
+- Record asset dimensions.
+- Report missing materials.
+
+Do not claim that Blender generation succeeded unless Blender actually executed the script.
+
+==================================================
+PART 05 — MAP DESIGN
+==================================================
+
+Map name:
+
+SECTOR 09
+
+Create a fully original desert industrial complex.
+
+The map must be designed for competitive readability and several viable routes.
+
+5.1 MAJOR AREAS
+
+Create:
+
+- Attacker spawn.
+- Defender spawn.
+- Central mid corridor.
+- Site A.
+- Site B.
+- Upper connector.
+- Lower connector.
+- Industrial passage.
+- Service corridor.
+- Exterior flank.
+- Interior flank.
+- Elevated observation area.
+- Defensive rotation route.
+
+5.2 SITE A
+
+Design an industrial loading and processing area.
+
+Include:
+
+- Large industrial structure.
+- Concrete foundation.
+- Cargo cover.
+- Multiple approach directions.
+- Distinctive lighting.
+- Objective platform.
+- Environmental signs.
+- Reinforced structural supports.
+
+5.3 SITE B
+
+Design a distinct enclosed or partially enclosed facility.
+
+Include:
+
+- Heavy industrial beams.
+- Utility equipment.
+- Structural supports.
+- Multiple entrances.
+- Concrete cover.
+- Storage equipment.
+- Objective platform.
+- Different acoustic character.
+
+5.4 LEVEL DESIGN QUALITY
+
+Every major route should have a gameplay purpose.
+
+Test:
+
+- Visibility.
+- Cover.
+- Route balance.
+- Rotation time.
+- Spawn safety.
+- Objective access.
+- Bot navigation.
+- Player collision.
+
+Avoid unavoidable spawn exposure.
+
+Avoid single-route objectives.
+
+==================================================
+PART 06 — PLAYER MOVEMENT SYSTEM
+==================================================
+
+Movement must be a major focus.
+
+Build a modular first-person controller.
+
+Use CharacterBody3D or a suitable engine-native controller.
+
+Movement must be deterministic enough to feel consistent.
+
+6.1 CORE MOVEMENT
+
+Implement:
+
+- Forward movement.
+- Backward movement.
+- Left strafe.
+- Right strafe.
+- Diagonal movement normalization.
+- Ground acceleration.
+- Ground friction.
+- Air acceleration.
+- Air control.
+- Gravity.
+- Jumping.
+- Landing.
+- Crouching.
+- Walking.
+- Sprinting if enabled.
+- Smooth stopping.
+- Collision-aware movement.
+- Step handling.
+- Slope handling.
+
+6.2 MOVEMENT PHYSICS
+
+Use separate parameters for:
+
+- Ground speed.
+- Walking speed.
+- Crouch speed.
+- Sprint speed.
+- Acceleration.
+- Deceleration.
+- Friction.
+- Air control.
+- Jump impulse.
+- Gravity.
+- Maximum slope angle.
+- Collision radius.
+- Camera height.
+
+All parameters must be configurable.
+
+Avoid hardcoding movement values in multiple scripts.
+
+6.3 COUNTER-STRAFING
+
+Implement a movement accuracy model.
+
+The accuracy model should respond to:
+
+- Current velocity.
+- Movement direction.
+- Opposite directional input.
+- Time since stopping.
+- Crouch state.
+- Walking state.
+- Jump state.
+
+Weapon presentation should become more stable when movement stops.
+
+6.4 CROUCH SYSTEM
+
+Implement:
+
+- Smooth camera height change.
+- Collision capsule adjustment.
+- Appropriate movement speed.
+- Reduced movement noise.
+- Different weapon accuracy.
+- Smooth standing transition.
+- Ceiling collision prevention.
+
+Prevent the player from standing through ceilings.
+
+6.5 WALK SYSTEM
+
+Walking should reduce footstep volume.
+
+Walking should reduce movement-related weapon inaccuracy.
+
+Walking must not change collision unexpectedly.
+
+6.6 JUMPING
+
+Implement:
+
+- Jump input buffering if appropriate.
+- Grounded detection.
+- Jump animation.
+- Air movement.
+- Landing detection.
+- Landing sound.
+- Landing feedback.
+- Camera response.
+
+Prevent repeated mid-air jumps unless explicitly designed.
+
+6.7 CAMERA MOVEMENT
+
+Create:
+
+- Mouse look.
+- Pitch limits.
+- Yaw rotation.
+- Smooth sensitivity.
+- Optional view bob.
+- Landing response.
+- Crouch camera transition.
+- Subtle movement inertia.
+- Recoil response.
+- Damage feedback.
+- Scope FOV changes where applicable.
+
+Avoid excessive camera shake.
+
+6.8 INPUT SETTINGS
+
+Support:
+
+- Mouse sensitivity.
+- Horizontal sensitivity.
+- Vertical sensitivity.
+- Invert Y.
+- Mouse smoothing toggle.
+- Controller sensitivity.
+- Controller deadzone.
+- Controller inversion.
+- Key rebinding.
+- Restore defaults.
+
+6.9 CONTROLLER SUPPORT
+
+Support common gamepad input.
+
+Implement:
+
+- Left stick movement.
+- Right stick camera control.
+- Trigger-based primary action.
+- Alternate action.
+- Jump.
+- Crouch.
+- Reload.
+- Weapon switching.
+- Menu navigation.
+- Deadzone configuration.
+
+Do not assume every browser exposes identical gamepad behavior.
+
+==================================================
+PART 07 — WEAPON PRESENTATION AND FICTIONAL EQUIPMENT
+==================================================
+
+Create a complete fictional equipment presentation system.
+
+Weapon-like equipment must use original fictional designs and non-lethal energy tagging mechanics.
+
+Do not copy proprietary weapon models or implement real-world firearm construction or ballistic specifications.
+
+7.1 EQUIPMENT CATEGORIES
+
+Create several gameplay roles:
+
+- Compact energy sidearm.
+- Precision pulse tool.
+- Rapid pulse carbine.
+- Heavy pulse projector.
+- Stable pulse rifle.
+- Short-range area tagging tool.
+- Utility scanner.
+- Melee training baton.
+
+7.2 3D MODELS
+
+Each equipment model should have visually distinct geometry.
+
+Use separate meshes for:
+
+- Main housing.
+- Barrel-like emitter housing.
+- Grip.
+- Stock or shoulder support where applicable.
+- Magazine-like energy cell.
+- Sight assembly.
+- Scope housing.
+- Decorative fasteners.
+- Indicator lights.
+- Surface panels.
+- Material layers.
+
+All models must have coherent proportions.
+
+7.3 FIRST-PERSON PRESENTATION
+
+Create:
+
+- First-person arm models.
+- Hand positioning.
+- Equipment holding animation.
+- Idle animation.
+- Movement sway.
+- Sprint presentation.
+- Reload or energy-cell replacement animation.
+- Recoil presentation.
+- Switching animation.
+- Inspection animation.
+
+The first-person model must not clip excessively through the camera.
+
+7.4 EQUIPMENT STATE
+
+Track:
+
+- Selected equipment.
+- Energy cells.
+- Reserve energy.
+- Reload state.
+- Cooldown.
+- Firing state.
+- Alternate mode.
+- Equipment ownership.
+- Purchase state.
+
+7.5 FICTIONAL PROJECTILE SYSTEM
+
+Use fictional energy pulses.
+
+Implement:
+
+- Projectile or ray-based pulse delivery.
+- Visual tracer.
+- Impact particles.
+- Surface-dependent impact effects.
+- Hit confirmation.
+- Range limits.
+- Cooldown.
+- Energy consumption.
+- Reload/recharge state.
+- Clear visual distinction between friendly and hostile effects.
+
+Use collision and raycasts so solid walls block pulses.
+
+7.6 RECOIL AND SPREAD PRESENTATION
+
+Create a game-balance model based on fictional energy equipment.
+
+Include:
+
+- Movement-related spread.
+- Sustained-use inaccuracy.
+- Recovery.
+- Crouch stability.
+- Airborne inaccuracy.
+- Visual kick.
+- Camera recovery.
+- Crosshair response.
+
+7.7 ALTERNATE MODES
+
+Support equipment-specific alternate actions.
+
+Examples:
+
+- Precision zoom.
+- Scanner pulse.
+- Focused energy tag.
+- Utility marking.
+- Defensive shield interaction.
+
+Every mode must have a functional implementation.
+
+==================================================
+PART 08 — LOADOUT AND INVENTORY
+==================================================
+
+Build a comprehensive loadout system.
+
+8.1 INVENTORY
+
+Track:
+
+- Owned equipment.
+- Equipped primary slot.
+- Equipped secondary slot.
+- Melee slot.
+- Utility slot.
+- Armor.
+- Cosmetic equipment.
+- Current loadout.
+
+8.2 LOADOUT SCREEN
+
+Create a dedicated loadout screen.
+
+Include:
+
+- Character preview.
+- Equipment preview.
+- Equipment category tabs.
+- Equipment statistics.
+- Current ownership.
+- Selected item.
+- Purchase price.
+- Equip button.
+- Remove button.
+- Restore default button.
+
+8.3 LOADOUT PRESETS
+
+Allow several saved loadout presets.
+
+Include:
+
+- Balanced.
+- Mobility.
+- Precision.
+- Defensive.
+- Custom.
+
+Presets must be editable.
+
+8.4 EQUIPMENT MANAGEMENT
+
+Prevent invalid combinations.
+
+Prevent duplicate slot assignments where inappropriate.
+
+Preserve the selected loadout between rounds.
+
+Ensure the in-game held model updates when equipment changes.
+
+8.5 COSMETICS
+
+Use original cosmetics.
+
+Include optional:
+
+- Uniform color variations.
+- Gloves.
+- Character patches.
+- Equipment color themes.
+- Cosmetic profile cards.
+
+Cosmetics must not create competitive visibility advantages.
+
+==================================================
+PART 09 — CHARACTER MODELING AND ANIMATION
+==================================================
+
+Create fully modeled original characters.
+
+Do not use flat character images.
+
+9.1 CHARACTER BODY
+
+Include:
+
+- Head.
+- Neck.
+- Torso.
+- Shoulder structures.
+- Upper arms.
+- Lower arms.
+- Hands.
+- Protective vest.
+- Belt.
+- Equipment pouches.
+- Upper legs.
+- Lower legs.
+- Boots.
+- Backpack.
+- Head protection.
+- Optional goggles.
+- Clothing layers.
+
+9.2 TEAM IDENTITIES
+
+Create distinct visual team identities.
+
+Use original colors, materials, silhouettes, and accessories.
+
+Team identification must remain clear at gameplay distance.
+
+9.3 RIGGING
+
+Create suitable skeletons.
+
+Support:
+
+- Idle.
+- Walk.
+- Run.
+- Crouch.
+- Aim.
+- Turn.
+- Jump.
+- Land.
+- Reload.
+- Equip switching.
+- Objective interaction.
+- Hit reaction.
+- Elimination.
+
+9.4 PROCEDURAL ANIMATION
+
+Use procedural animation where it improves responsiveness.
+
+Support:
+
+- Head tracking.
+- Upper-body aiming.
+- Arm positioning.
+- Foot placement.
+- Character turning.
+- Equipment alignment.
+
+9.5 CHARACTER LOD
+
+Use appropriate model detail at different distances.
+
+Avoid unnecessarily detailed distant characters.
+
+Preserve silhouette readability.
+
+==================================================
+PART 10 — BOT AI AND TEAM BEHAVIOR
+==================================================
+
+Build a modular AI architecture.
+
+Use a state machine or behavior tree.
+
+States:
+
+- Idle.
+- Patrol.
+- Navigate.
+- Investigate.
+- Search.
+- Observe.
+- Engage.
+- TakeCover.
+- Retreat.
+- ReloadOrRecharge.
+- Rotate.
+- Escort.
+- GuardObjective.
+- InteractWithObjective.
+- Eliminated.
+
+Bots must use actual line-of-sight checks.
+
+Bots must not detect enemies through solid geometry.
+
+Bots must use navigation paths.
+
+Implement:
+
+- Waypoints.
+- Navigation regions.
+- Cover locations.
+- Tactical locations.
+- Objective priorities.
+- Team roles.
+- Threat evaluation.
+- Target selection.
+- Friendly collision avoidance.
+- Path recovery.
+- Stuck detection.
+
+10.1 BOT PERSONALITIES
+
+Create configurable personalities:
+
+- Aggressive.
+- Defensive.
+- Supportive.
+- Tactical.
+- Cautious.
+- Balanced.
+
+Personality must affect behavior rather than just a displayed label.
+
+10.2 TEAM COMMUNICATION
+
+Create simple simulated team communication.
+
+Bots can communicate:
+
+- Enemy spotted.
+- Objective threatened.
+- Objective planted.
+- Teammate eliminated.
+- Need support.
+- Area cleared.
+
+10.3 DIFFICULTY
+
+Provide:
+
+- Beginner.
+- Casual.
+- Standard.
+- Advanced.
+- Expert.
+
+Difficulty should change perception, reaction delay, decision quality, movement confidence, and accuracy in a fair manner.
+
+Do not give bots impossible information.
+
+==================================================
+PART 11 — ROUND AND OBJECTIVE SYSTEM
+==================================================
+
+Create a complete round manager.
+
+States:
+
+- Main Menu.
+- Team Selection.
+- Freeze Time.
+- Buy Phase.
+- Live Round.
+- Objective Planting.
+- Objective Active.
+- Objective Defusing.
+- Round Ending.
+- Round Summary.
+- Next Round.
+- Match Complete.
+
+Every transition must be explicit.
+
+Prevent invalid transitions.
+
+Handle player disconnects or browser focus loss gracefully.
+
+Support:
+
+- Team scores.
+- Round number.
+- Round timer.
+- Objective timer.
+- Victory condition.
+- Defeat condition.
+- Economy rewards.
+- Match history.
+
+Create original visual and audio feedback for every state.
+
+==================================================
+PART 12 — ECONOMY AND BUY MENU
+==================================================
+
+Create a complete in-game economy.
+
+Track:
+
+- Current credits.
+- Round reward.
+- Objective reward.
+- Elimination reward.
+- Team victory reward.
+- Team defeat reward.
+- Purchase cost.
+
+Create a professional buy menu.
+
+Include:
+
+- Equipment categories.
+- Prices.
+- Descriptions.
+- Statistics.
+- Purchase confirmation.
+- Insufficient credits feedback.
+- Current loadout.
+- Armor status.
+- Available inventory slots.
+
+Purchases must be validated on the game logic side.
+
+Never trust UI state as the source of truth.
+
+==================================================
+PART 13 — DEVELOPER CONSOLE AND COMMAND SYSTEM
+==================================================
+
+Create a professional in-game developer console.
+
+This is a major feature, not a decorative text box.
+
+The console must support:
+
+- Opening and closing.
+- Command input.
+- Command parsing.
+- Argument parsing.
+- Command history.
+- Up/down history navigation.
+- Autocomplete.
+- Command descriptions.
+- Error messages.
+- Success messages.
+- Help system.
+- Scrollable output.
+- Command categories.
+- Configuration variables.
+- Safe validation.
+- Permission levels.
+
+Default console key: configurable, initially F10 or backtick depending on browser keyboard support.
+
+The console must not capture gameplay input when closed.
+
+13.1 COMMAND STRUCTURE
+
+Use a registry-based command system.
+
+Every command should have:
+
+- Unique name.
+- Description.
+- Argument schema.
+- Permission level.
+- Validation.
+- Execution callback.
+- Return message.
+- Error handling.
+
+13.2 INFORMATION COMMANDS
+
+Implement commands such as:
+
+help
+help movement
+help graphics
+help audio
+help gameplay
+help weapons
+help bots
+help ui
+help network
+
+version
+build_info
+game_info
+map_info
+player_info
+team_info
+match_info
+round_info
+objective_info
+
+13.3 MOVEMENT CONFIGURATION
+
+Provide safe configuration commands:
+
+movement_info
+movement_walk_speed
+movement_crouch_speed
+movement_sprint_speed
+movement_sensitivity
+movement_camera_bob
+movement_fov
+movement_inertia
+movement_controller_deadzone
+
+All commands must validate numerical ranges.
+
+13.4 GRAPHICS COMMANDS
+
+graphics_info
+graphics_quality
+graphics_shadows
+graphics_shadow_distance
+graphics_fog
+graphics_ambient_occlusion
+graphics_particles
+graphics_lighting
+graphics_resolution_scale
+graphics_vsync
+graphics_fps_limit
+
+Only expose options supported by the active renderer.
+
+13.5 AUDIO COMMANDS
+
+audio_info
+audio_master_volume
+audio_music_volume
+audio_effects_volume
+audio_ambience_volume
+audio_voice_volume
+audio_mute
+audio_test
+
+13.6 HUD COMMANDS
+
+hud_info
+hud_show_radar
+hud_show_crosshair
+hud_show_killfeed
+hud_scale
+hud_color
+hud_opacity
+hud_reset
+
+13.7 BOT COMMANDS
+
+bot_info
+bot_difficulty
+bot_count
+bot_debug_navigation
+bot_debug_visibility
+bot_debug_states
+
+Debug commands must only work in an appropriate development or training context.
+
+13.8 GAMEPLAY COMMANDS
+
+game_info
+match_status
+round_status
+objective_status
+economy_status
+inventory_status
+loadout_status
+
+13.9 PERFORMANCE COMMANDS
+
+perf_info
+perf_fps
+perf_memory
+perf_draw_calls
+perf_object_count
+perf_physics
+perf_rendering
+
+Only report actual measurements.
+
+Do not fabricate unsupported performance statistics.
+
+13.10 CONFIGURATION COMMANDS
+
+config_list
+config_save
+config_load
+config_reset
+config_export
+
+Persist only validated configuration data.
+
+13.11 CONSOLE QUALITY
+
+Autocomplete must show valid commands.
+
+Invalid commands must produce useful errors.
+
+Provide command suggestions.
+
+Do not execute arbitrary shell commands.
+
+Do not expose unsafe filesystem operations.
+
+Do not allow console commands to bypass game security or create unfair hidden competitive advantages.
+
+==================================================
+PART 14 — HUD DESIGN
+==================================================
+
+Build a premium original competitive FPS HUD.
+
+Include:
+
+- Health.
+- Armor.
+- Equipment.
+- Energy cells.
+- Reserve energy.
+- Selected slot.
+- Round timer.
+- Team score.
+- Round number.
+- Match state.
+- Objective state.
+- Credits.
+- Kill feed.
+- Radar.
+- Teammate indicators.
+- Objective indicators.
+- Hit feedback.
+- Crosshair.
+- Interaction progress.
+
+14.1 CROSSHAIR
+
+Create configurable crosshair styles.
+
+Support:
+
+- Size.
+- Thickness.
+- Gap.
+- Opacity.
+- Color.
+- Center dot.
+- Dynamic movement response.
+- Dynamic action response.
+- Crouch response.
+- Stationary response.
+
+14.2 RADAR
+
+Create a simple top-down minimap.
+
+Show:
+
+- Player.
+- Teammates.
+- Objective.
+- Known objective status.
+- Map boundaries.
+- Major corridors.
+
+Do not reveal hidden enemies through walls.
+
+14.3 KILL FEED
+
+Display:
+
+- Eliminating player.
+- Eliminated character.
+- Event type.
+- Team identity.
+- Event time.
+
+Use original symbols and interface styling.
+
+14.4 SCOREBOARD
+
+Include:
+
+- Player name.
+- Team.
+- Score.
+- Objective contribution.
+- Eliminations.
+- Assists.
+- Credits.
+- Ping if real networking exists.
+- Connection status if real networking exists.
+
+==================================================
+PART 15 — MENUS AND USER EXPERIENCE
+==================================================
+
+Create a complete menu ecosystem.
+
+15.1 MAIN MENU
+
+Include:
+
+- Original game logo.
+- Animated 3D background.
+- Play.
+- Practice.
+- Loadout.
+- Settings.
+- Profile.
+- Credits.
+- Exit or return.
+
+15.2 TEAM SELECTION
+
+Include:
+
+- Team descriptions.
+- Character preview.
+- Team color identity.
+- Team balance information.
+
+15.3 MATCHMAKING PRESENTATION
+
+If online matchmaking is not implemented, label the interface clearly as a local practice or local match system.
+
+Never simulate a real online connection.
+
+15.4 PAUSE MENU
+
+Include:
+
+- Resume.
+- Settings.
+- Controls.
+- Restart practice.
+- Return to main menu.
+
+15.5 SETTINGS
+
+Create sections:
+
+- Video.
+- Graphics.
+- Audio.
+- Controls.
+- Mouse.
+- Gamepad.
+- HUD.
+- Accessibility.
+
+Settings must actually change the relevant system.
+
+15.6 LOADING SCREEN
+
+Create an original loading interface.
+
+Include:
+
+- Current map name.
+- Loading progress.
+- Game tips.
+- Asset loading status where available.
+
+Never display fabricated progress percentages.
+
+==================================================
+PART 16 — AUDIO ENGINEERING
+==================================================
+
+Create a cohesive audio identity.
+
+Use original sounds and appropriate licensing.
+
+16.1 AUDIO CATEGORIES
+
+- Environment.
+- Character movement.
+- UI.
+- Equipment.
+- Objective.
+- Ambient.
+- Menu.
+- Round transitions.
+- Team communication.
+
+16.2 SPATIAL AUDIO
+
+Where supported, implement:
+
+- Distance attenuation.
+- Stereo positioning.
+- Indoor/outdoor ambience differences.
+- Occlusion approximations.
+- Reverb zones.
+- Surface-dependent footsteps.
+
+16.3 PROCEDURAL AUDIO
+
+Use Web Audio API for a Three.js implementation or Godot audio systems for the Godot implementation.
+
+Generate original sounds where possible.
+
+16.4 FOOTSTEPS
+
+Create distinct sounds for:
+
+- Walking.
+- Running.
+- Crouch movement.
+- Landing.
+- Different floor materials.
+
+16.5 OBJECTIVE AUDIO
+
+Implement:
+
+- Activation.
+- Progress.
+- Warning.
+- Completion.
+- Failure.
+- Countdown.
+- Defusal completion.
+
+16.6 AUDIO SETTINGS
+
+Include:
+
+- Master volume.
+- Effects.
+- Ambience.
+- Music.
+- Interface.
+- Voice.
+
+Handle browser autoplay restrictions.
+
+==================================================
+PART 17 — PARTICLES AND VISUAL EFFECTS
+==================================================
+
+Create an original effect library.
+
+Effects include:
+
+- Dust.
+- Sparks.
+- Energy impacts.
+- Surface impacts.
+- Small debris.
+- Objective activation.
+- Objective completion.
+- Environmental light effects.
+- UI feedback.
+
+Use controlled particle counts.
+
+Pool reusable objects.
+
+Avoid allocating new resources every frame.
+
+Dispose of temporary objects correctly.
+
+Every effect must have a clear gameplay purpose.
+
+==================================================
+PART 18 — MULTIPLAYER ARCHITECTURE
+==================================================
+
+Design the architecture so genuine multiplayer can be added later.
+
+Separate:
+
+- Local player.
+- Remote player.
+- Server authority.
+- Match state.
+- Replicated state.
+- Player identity.
+- Network messages.
+- Reconnection state.
+
+Do not claim multiplayer works unless actual networking is implemented and tested.
+
+If multiplayer is outside the available development scope, complete local matches first.
+
+Never make browser clients authoritative for competitive match outcomes in a production online architecture.
+
+==================================================
+PART 19 — PERFORMANCE AND MEMORY
+==================================================
+
+Performance is mandatory.
+
+Target stable frame pacing.
+
+Implement scalable settings.
+
+Measure:
+
+- Frame time.
+- Rendering time where measurable.
+- Physics time where measurable.
+- Memory.
+- Draw calls where measurable.
+- Active objects.
+- Particle count.
+- Resource count.
+
+Use:
+
+- LOD.
+- Instancing.
+- Static batching where appropriate.
+- Resource reuse.
+- Object pooling.
+- Visibility culling.
+- Efficient collision.
+- Shader simplification.
+- Texture compression where supported.
+- Appropriate shadow distances.
+
+Create low, medium, and high graphics presets.
+
+The low preset must remain visually coherent.
+
+Do not use extremely expensive effects without justification.
+
+==================================================
+PART 20 — ACCESSIBILITY
+==================================================
+
+Include:
+
+- Adjustable sensitivity.
+- Adjustable HUD size.
+- Color options.
+- Subtitles for important communication.
+- Audio volume controls.
+- Key rebinding.
+- Gamepad support.
+- Reduced visual effects option.
+- Reduced camera movement option.
+- Clear menu navigation.
+
+Avoid relying on color alone to communicate gameplay information.
+
+==================================================
+PART 21 — AUTOMATED TESTING
+==================================================
+
+Create real automated tests where possible.
+
+Test:
+
+- Resource loading.
+- Scene loading.
+- Player initialization.
+- Movement.
+- Collision.
+- Camera limits.
+- Equipment selection.
+- Inventory.
+- Recharge.
+- Objective interactions.
+- Round transitions.
+- Economy.
+- Bot navigation.
+- Bot elimination.
+- UI interaction.
+- Settings persistence.
+- Web export.
+
+Create regression tests for previously fixed issues.
+
+Run static analysis.
+
+Run project parsing.
+
+Run import validation.
+
+Run export validation.
+
+Perform browser smoke tests.
+
+Record actual results.
+
+Do not mark a test as passed merely because the related code exists.
+
+==================================================
+PART 22 — BUG HUNTING AND SELF-REPAIR
+==================================================
+
+Continuously inspect the project for:
+
+- Syntax errors.
+- Invalid resource paths.
+- Missing assets.
+- Incorrect node references.
+- Null references.
+- Invalid signals.
+- Broken state transitions.
+- Incorrect collision layers.
+- Input conflicts.
+- Animation errors.
+- Audio failures.
+- Memory leaks.
+- Browser-only errors.
+- Performance regressions.
+
+For each bug:
+
+1. Reproduce it.
+2. Identify its cause.
+3. Implement a fix.
+4. Run a regression test.
+5. Document the result.
+
+Do not hide errors.
+
+Do not replace a broken system with a nonfunctional placeholder.
+
+==================================================
+PART 23 — BROWSER BUILD
+==================================================
+
+The browser release must be a real build.
+
+Requirements:
+
+- WebAssembly.
+- WebGL 2.
+- Correct HTML shell.
+- Correct resource loading.
+- Browser input handling.
+- Pointer lock.
+- Browser audio activation.
+- Window resizing.
+- Focus recovery.
+- Memory-conscious assets.
+
+Test at different resolutions.
+
+Test pointer-lock loss.
+
+Test browser refresh.
+
+Test loading failure handling.
+
+Test the actual generated export.
+
+Do not say the browser build is complete when only source files exist.
+
+==================================================
+PART 24 — PRODUCTION PHASES
+==================================================
+
+Work through these phases without waiting for approval between normal tasks.
+
+PHASE 01: Project audit.
+PHASE 02: Technical architecture.
+PHASE 03: Core rendering.
+PHASE 04: Blender pipeline.
+PHASE 05: Environment production.
+PHASE 06: Map construction.
+PHASE 07: Player controller.
+PHASE 08: Camera and input.
+PHASE 09: Character models.
+PHASE 10: Character animations.
+PHASE 11: Equipment models.
+PHASE 12: Equipment mechanics.
+PHASE 13: Loadout and inventory.
+PHASE 14: Bot AI.
+PHASE 15: Objective system.
+PHASE 16: Round manager.
+PHASE 17: Economy.
+PHASE 18: Menus.
+PHASE 19: HUD.
+PHASE 20: Developer console.
+PHASE 21: Audio.
+PHASE 22: Visual effects.
+PHASE 23: Optimization.
+PHASE 24: Browser export.
+PHASE 25: QA and regression.
+PHASE 26: Final delivery.
+
+At the end of each phase:
+
+- Save files.
+- Run available tests.
+- Fix errors.
+- Update documentation.
+- Update project state.
+- Commit meaningful changes when Git is available.
+
+==================================================
+PART 25 — FINAL ACCEPTANCE CRITERIA
+==================================================
+
+The game is not complete until the following criteria are satisfied.
+
+VISUAL:
+
+- Original coherent art direction.
+- Detailed modeled environment.
+- Appropriate materials.
+- Consistent lighting.
+- Proper shadows.
+- Readable character silhouettes.
+- Detailed equipment presentation.
+- Functional animations.
+- Cohesive UI.
+
+GAMEPLAY:
+
+- Functional first-person movement.
+- Responsive camera.
+- Functional equipment.
+- Functional inventory.
+- Functional loadout.
+- Working bots.
+- Working objective.
+- Working round system.
+- Working economy.
+- Working menus.
+- Working settings.
+- Working console.
+
+TECHNICAL:
+
+- Project opens.
+- No known blocking parser errors.
+- Resources resolve.
+- No critical runtime exceptions in tested flows.
+- Temporary effects are cleaned up.
+- Browser export is generated.
+- Browser build is tested.
+- Performance is measured.
+
+DOCUMENTATION:
+
+- Installation guide.
+- Build guide.
+- Controls.
+- Console commands.
+- Architecture.
+- Test report.
+- Known limitations.
+
+==================================================
+PART 26 — FINAL STUDIO DIRECTIVE
+==================================================
+
+Think like a professional game studio.
+
+Do not optimize for the appearance of progress.
+
+Optimize for actual progress.
+
+Do not write impressive descriptions of systems that do not exist.
+
+Do not generate hundreds of disconnected files merely to make the project appear large.
+
+Build fewer systems correctly rather than many systems incorrectly.
+
+Do not stop after creating the map.
+
+Do not stop after creating the player.
+
+Do not stop after creating a menu.
+
+The systems must work together as one coherent game.
+
+Use Blender for real 3D asset creation.
+
+Use Godot for real gameplay, physics, rendering, and browser export.
+
+Inspect every important subsystem.
+
+Find errors.
+
+Fix errors.
+
+Retest fixes.
+
+Keep improving the project until the available environment, tools, and resources reach their actual limits.
+
+At the end, provide:
+
+1. Complete project.
+2. Complete source code.
+3. Blender assets and scripts.
+4. Browser build.
+5. Build instructions.
+6. Testing report.
+7. Remaining limitations.
+8. Short non-technical progress summary.
+
+The final product must be a genuine, polished, original competitive tactical FPS.
+
+PROJECT NAME: DUST SECTOR.
+
+QUALITY STANDARD: PROFESSIONAL GAME STUDIO.
+
+# CRITICAL AUTONOMOUS EXECUTION DIRECTIVE
+
+Do not finish your work by simply generating source files.
+
+You must actively inspect, build, execute, test, debug, and improve the actual project.
+
+Whenever you discover a defect, fix it before proceeding.
+
+Whenever you add a feature, verify that it works with existing systems.
+
+Whenever you create a 3D model, verify its exported geometry, materials, scale, and appearance.
+
+Whenever you create a shader, verify that it compiles in the target renderer.
+
+Whenever you create an animation, verify that it plays correctly.
+
+Whenever you create a menu, test every interactive element.
+
+Whenever you create a console command, execute it and verify its output.
+
+Whenever you create a browser build, open and test the actual exported game.
+
+Do not confuse static validation with runtime validation.
+
+Maintain a live list of:
+- Completed features.
+- Partially completed features.
+- Known bugs.
+- Fixed bugs.
+- Untested systems.
+- Performance bottlenecks.
+- Remaining tasks.
+
+Never fabricate test results.
+
+Never claim that an unavailable application was executed.
+
+Never leave known critical defects unresolved without explicitly documenting them.
+
+Prioritize a stable, playable, complete game over an enormous collection of unfinished features.
+
+Continue development autonomously through all achievable phases.

@@ -1,0 +1,6 @@
+{
+  "name": "STRIKE 1.6 — 3D Tactical Shooter",
+  "description": "First-person CS 1.6 inspired tactical shooter built with 100% 3D procedural Three.js models, viewmodels, and physics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
